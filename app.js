@@ -42,7 +42,13 @@ function fillText(p) {
   });
   // Only used for text written in profile.json (a <strong> or a link), never for outside data.
   document.querySelectorAll("[data-html]").forEach((n) => {
-    const v = get(p, n.dataset.html);
+    let v = get(p, n.dataset.html);
+    // {topPostViews} is replaced with the live "biggest post" number, e.g. "46.5 million"
+    if (typeof v === "string" && v.includes("{topPostViews}")) {
+      const t = get(window.__stats || {}, "platforms.instagram.topPostViews") || (p.highlights.find((h) => h.source === "instagram.topPostViews") || {}).value || 0;
+      const [num, unit] = short(t);
+      v = v.replace("{topPostViews}", num + ({ M: " million", K: " thousand", B: " billion" }[unit] || ""));
+    }
     if (v != null) n.innerHTML = v;
   });
 }
@@ -55,7 +61,7 @@ function renderHero(p) {
 function renderHighlights(p, s) {
   const box = $("#highlights");
   p.highlights.forEach((h) => {
-    const n = h.source ? get(s.platforms, h.source) : h.value;
+    const n = (h.source && get(s.platforms, h.source)) || h.value;
     let num, unit = h.unit || "";
     if (h.text) num = h.text;
     else if (n == null) return; // not available yet: skip rather than show a blank
@@ -130,7 +136,8 @@ function renderPlatforms(p, s) {
   const grid = $("#platform-grid");
   p.socials.forEach((soc) => {
     const d = (s.platforms || {})[soc.platform] || {};
-    const card = el("a", "platform" + (d.followers == null ? " pending" : ""));
+    const has = d.followers > 0; // a 0 means the number isn't available yet
+    const card = el("a", "platform" + (has ? "" : " pending"));
     card.href = soc.url;
     card.target = "_blank";
     card.rel = "noopener";
@@ -138,8 +145,8 @@ function renderPlatforms(p, s) {
     head.innerHTML = ICONS[soc.platform] || "";
     head.append(el("span", null, soc.label));
     card.append(head);
-    card.append(el("p", "platform-big", d.followers != null ? full(d.followers) : "—"));
-    card.append(el("p", "platform-sub", d.followers != null ? "Followers" : "Stats connecting soon"));
+    card.append(el("p", "platform-big", has ? full(d.followers) : "—"));
+    card.append(el("p", "platform-sub", has ? "Followers" : "Stats connecting soon"));
 
     const rows = [
       ["Views (30 days)", d.views30d != null ? shortText(d.views30d) : null],
@@ -247,6 +254,7 @@ function setupCarousel(track) {
     const [profile, stats, posts] = await Promise.all([
       load("data/profile.json"), load("data/stats.json"), load("data/posts.json"),
     ]);
+    window.__stats = stats;
     fillText(profile);
     renderHero(profile);
     renderHighlights(profile, stats);
