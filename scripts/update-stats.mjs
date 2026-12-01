@@ -86,6 +86,18 @@ async function instagram() {
     console.warn("Instagram account insights skipped:", e.message);
   }
 
+  // New followers gained over the last 30 days (Instagram reports this per day)
+  let newFollowers30d;
+  try {
+    const until = Math.floor(Date.now() / 1000);
+    const since = until - 30 * 86400;
+    const fc = await json(`${GRAPH}/${id}/insights?metric=follower_count&period=day&since=${since}&until=${until}&access_token=${token}`);
+    const vals = (fc.data?.[0]?.values || []).map((v) => v.value).filter((v) => typeof v === "number");
+    if (vals.length) newFollowers30d = sum(vals);
+  } catch (e) {
+    console.warn("Instagram follower growth skipped:", e.message);
+  }
+
   const eng = (p) => (p.like_count || 0) + (p.comments_count || 0) + (p.shares || 0);
   const withViews = posts.filter((p) => typeof p.views === "number" && p.views > 0);
   return {
@@ -93,6 +105,7 @@ async function instagram() {
     posts: me.media_count,
     views30d: totals.views,
     reach30d: totals.reach,
+    newFollowers30d,
     avgViews: withViews.length ? Math.round(avg(withViews.map((p) => p.views))) : undefined,
     avgEngagements: posts.length ? Math.round(avg(posts.map(eng))) : undefined,
     // Engagement rate = (likes + comments + shares) / views, over recent posts that report views
@@ -108,7 +121,9 @@ async function facebook() {
   const { pageId: id, pageToken: token } = m;
 
   const page = await json(`${GRAPH}/${id}?fields=followers_count,fan_count&access_token=${token}`);
-  const followers = page.followers_count ?? page.fan_count;
+  // A 0 almost always means Meta withheld the number, not that the Page has no followers.
+  let followers = page.followers_count || page.fan_count || undefined;
+  if (!followers) console.warn("Facebook: follower count not available (got 0); keeping the previous value.");
 
   // Meta renames Page metrics often, so try each name and keep whatever answers.
   const metric = async (names) => {
@@ -286,6 +301,12 @@ try {
     if (posts.autoStills !== false) {
       posts.stills = stills;
       posts.stillsUpdatedAt = new Date().toISOString();
+      // Keep the "biggest post" number current
+      const top = Math.max(...stills.map((s) => s.views || 0));
+      if (top > (stats.platforms.instagram?.topPostViews || 0)) {
+        stats.platforms.instagram = { ...stats.platforms.instagram, topPostViews: top };
+        await writeFile(STATS, JSON.stringify(stats, null, 2) + "\n");
+      }
       await writeFile(POSTS, JSON.stringify(posts, null, 2) + "\n");
       console.log(`Top stills updated (${stills.length}).`);
     }
