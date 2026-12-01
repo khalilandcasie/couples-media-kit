@@ -1,15 +1,17 @@
 {
-  "updatedAt": "2026-12-01T22:53:39.475Z",
+  "updatedAt": "2026-12-01T23:10:24.651Z",
   "platforms": {
     "instagram": {
-      "followers": 130282,
-      "views30d": 203170470,
+      "followers": 130298,
+      "views30d": 203223762,
       "netFollowers30d": 57962,
       "posts": 734,
       "reach30d": 115367106,
-      "avgViews": 266771,
-      "avgEngagements": 4428,
-      "engagementRate": 0.0166
+      "avgViews": 268165,
+      "avgEngagements": 4433,
+      "engagementRate": 0.0165,
+      "newFollowers30d": 64524,
+      "topPostViews": 46470036
     },
     "tiktok": {},
     "facebook": {
