@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khalil &amp; Casie · Media Kit</title>
+  <meta name="description" content="Media kit for Khalil &amp; Casie (@khalilandcasie), couple-content creators based in Las Vegas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <svg class="heart-o" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <span><span data-text="handle"></span> · Media kit</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#reels">Reels</a>
+        <a href="#stills">Stills</a>
+        <a href="#platforms">Stats</a>
+        <a href="#formats">Formats</a>
+        <a href="#audience">Audience</a>
+        <a class="nav-cta" href="#contact">Work with us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="wrap hero">
+      <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+      <div class="hero-text">
+        <p class="eyebrow eyebrow-rule-after" data-text="hero.eyebrow"></p>
+        <h1 class="monogram">Khalil <span class="amp">&amp;</span> Casie</h1>
+        <p class="hero-sub" data-text="hero.subtitle"></p>
+        <p class="hero-intro" data-html="hero.intro"></p>
+        <div class="btn-row">
+          <a class="btn btn-dark" href="#contact">Work with us</a>
+          <a class="btn btn-outline" href="#reels">Watch the reels</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img id="hero-img" alt="Khalil and Casie">
+        <figcaption class="photo-tag">
+          <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          <span data-text="hero.photoTag"></span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Highlight numbers -->
+    <section class="wrap">
+      <div class="highlights" id="highlights"></div>
+      <p class="asof" id="asof"></p>
+    </section>
+
+    <!-- Top reels -->
+    <section class="section" id="reels">
+      <div class="wrap section-head">
+        <div>
+          <p class="eyebrow eyebrow-rule">Reels · real videos</p>
+          <h2 id="reels-title">Top reels</h2>
+        </div>
+        <div class="arrows" data-for="reel-track">
+          <span class="swipe-hint">Swipe or drag</span>
+          <button class="arrow" data-dir="-1" aria-label="Previous reels">‹</button>
+          <button class="arrow" data-dir="1" aria-label="Next reels">›</button>
+        </div>
+      </div>
+      <div class="wrap"><p class="lede" data-html="reelsIntro"></p></div>
+      <div class="track" id="reel-track"></div>
+      <div class="wrap"><div class="progress"><span data-for="reel-track"></span></div></div>
+    </section>
+
+    <!-- Per-platform stats -->
+    <section class="section wrap" id="platforms">
+      <p class="eyebrow eyebrow-rule">By platform</p>
+      <h2>Where we post</h2>
+      <div class="platform-grid" id="platform-grid"></div>
+      <p class="fine" data-text="engagementNote"></p>
+    </section>
+
+    <!-- Formats -->
+    <section class="section wrap" id="formats">
+      <p class="eyebrow eyebrow-rule">Formats</p>
+      <h2>What we make</h2>
+      <p class="lede" data-text="formatsIntro"></p>
+      <ol class="formats" id="formats-list"></ol>
+    </section>
+
+    <!-- Audience -->
+    <section class="section wrap" id="audience">
+      <p class="eyebrow eyebrow-rule">Audience</p>
+      <h2>Who's watching</h2>
+      <div class="two-col">
+        <div class="card">
+          <p class="big-stat"><span data-text="audience.statNum"></span><span class="unit" data-text="audience.statUnit"></span></p>
+          <h3 data-text="audience.statTitle"></h3>
+          <p class="muted" data-text="audience.statText"></p>
+        </div>
+        <div class="card card-dark">
+          <h3 data-text="audience.darkTitle"></h3>
+          <p data-text="audience.darkText"></p>
+          <ul class="dots" id="audience-points"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner -->
+    <section class="section wrap" id="partner">
+      <p class="eyebrow eyebrow-rule">Work with us</p>
+      <h2>Partner with us</h2>
+      <p class="lede" data-text="partner.intro"></p>
+      <div class="two-col two-col-wide">
+        <div class="card">
+          <h3>What we offer</h3>
+          <ul class="checks" id="offers"></ul>
+          <p class="muted small" data-html="partner.ratesNote"></p>
+        </div>
+        <div class="card">
+          <h3>Great fits for our page</h3>
+          <ul class="chips" id="fits"></ul>
+          <p class="prev"><strong>Previous brand work:</strong> <span data-text="partner.previousWork"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stills -->
+    <section class="section" id="stills">
+      <div class="wrap section-head">
+        <div>
+          <p class="eyebrow eyebrow-rule">Carousels &amp; photos</p>
+          <h2>The stills that popped</h2>
+        </div>
+        <div class="arrows" data-for="still-track">
+          <span class="swipe-hint">Swipe or drag</span>
+          <button class="arrow" data-dir="-1" aria-label="Previous posts">‹</button>
+          <button class="arrow" data-dir="1" aria-label="Next posts">›</button>
+        </div>
+      </div>
+      <div class="wrap"><p class="lede" data-text="stillsIntro"></p></div>
+      <div class="track" id="still-track"></div>
+      <div class="wrap"><div class="progress"><span data-for="still-track"></span></div></div>
+    </section>
+
+    <!-- Contact -->
+    <section class="wrap" id="contact">
+      <div class="cta">
+        <h2 data-text="cta.title"></h2>
+        <p data-text="cta.text"></p>
+        <div class="btn-row center">
+          <a class="btn btn-wine" id="email-btn" href="#">Email us</a>
+          <button class="btn btn-ghost" id="copy-email" type="button">Copy our email</button>
+        </div>
+        <div class="btn-row center socials" id="cta-socials"></div>
+        <p class="cta-email" data-text="email"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <div class="hearts" aria-hidden="true">
+      <svg class="heart-o" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+      <svg class="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+      <svg class="heart-o" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+    </div>
+    <p data-text="footer"></p>
+    <p id="footer-updated"></p>
+    <p class="footer-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

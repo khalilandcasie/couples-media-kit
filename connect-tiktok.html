@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Connect TikTok · Khalil &amp; Casie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="/">Khalil &amp; Casie</a>
+  </header>
+  <main class="doc">
+    <p class="eyebrow">Owner setup</p>
+    <h1>Connect TikTok</h1>
+
+    <!-- Shown first: start the TikTok login -->
+    <section id="start">
+      <p>Paste your TikTok app's <strong>Client key</strong> (from developers.tiktok.com), then log in with your TikTok account. The client key isn't secret, but never paste your client secret here.</p>
+      <form class="field" id="start-form">
+        <input id="client-key" type="text" placeholder="Client key" autocomplete="off" required>
+        <button class="pill-btn" type="submit">Log in with TikTok</button>
+      </form>
+      <p class="note">This page is only for setting up the site. Visitors never see it.</p>
+    </section>
+
+    <!-- Shown after TikTok sends you back here -->
+    <section id="done" hidden>
+      <p><strong>TikTok is connected.</strong> Copy this one-time code now. It expires in a few minutes.</p>
+      <div class="code-box" id="code"></div>
+      <div class="field">
+        <button class="pill-btn" id="copy" type="button">Copy code</button>
+      </div>
+      <p>Next, on GitHub: <strong>Actions → Connect TikTok → Run workflow</strong>. Paste the code and click <strong>Run workflow</strong>.</p>
+    </section>
+
+    <section id="error" hidden>
+      <p><strong>TikTok didn't connect.</strong> <span id="error-text"></span></p>
+      <p><a href="connect-tiktok.html">Start over</a></p>
+    </section>
+  </main>
+
+  <script>
+    const REDIRECT = location.origin + "/connect-tiktok.html";
+    const SCOPES = "user.info.basic,user.info.stats,video.list";
+    const q = new URLSearchParams(location.search);
+    const show = (id) => ["start", "done", "error"].forEach((s) => (document.getElementById(s).hidden = s !== id));
+    const store = {
+      get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } },
+      set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} },
+    };
+
+    if (q.get("error")) {
+      document.getElementById("error-text").textContent = q.get("error_description") || q.get("error");
+      show("error");
+    } else if (q.get("code")) {
+      const expected = store.get("tt_state");
+      if (expected && expected !== q.get("state")) {
+        document.getElementById("error-text").textContent = "The login link didn't match. Please try again.";
+        show("error");
+      } else {
+        const code = q.get("code"); // URLSearchParams already decodes it
+        document.getElementById("code").textContent = code;
+        document.getElementById("copy").onclick = async (e) => {
+          try { await navigator.clipboard.writeText(code); e.target.textContent = "Copied"; }
+          catch { getSelection().selectAllChildren(document.getElementById("code")); e.target.textContent = "Press ⌘C to copy"; }
+        };
+        show("done");
+      }
+    }
+
+    document.getElementById("start-form").onsubmit = (e) => {
+      e.preventDefault();
+      const key = document.getElementById("client-key").value.trim();
+      const state = crypto.getRandomValues(new Uint32Array(2)).join("");
+      store.set("tt_state", state);
+      const url = new URL("https://www.tiktok.com/v2/auth/authorize/");
+      url.search = new URLSearchParams({
+        client_key: key, scope: SCOPES, response_type: "code", redirect_uri: REDIRECT, state,
+      });
+      location.href = url;
+    };
+  </script>
+</body>
+</html>
