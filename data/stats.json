@@ -1,12 +1,19 @@
 {
-  "updatedAt": "2026-11-30T18:00:00Z",
+  "updatedAt": "2026-12-01T22:53:39.475Z",
   "platforms": {
     "instagram": {
-      "followers": 129937,
-      "views30d": 220707669,
-      "netFollowers30d": 57962
+      "followers": 130282,
+      "views30d": 203170470,
+      "netFollowers30d": 57962,
+      "posts": 734,
+      "reach30d": 115367106,
+      "avgViews": 266771,
+      "avgEngagements": 4428,
+      "engagementRate": 0.0166
     },
     "tiktok": {},
-    "facebook": {}
+    "facebook": {
+      "followers": 0
+    }
   }
 }

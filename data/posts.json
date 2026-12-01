@@ -1,24 +1,288 @@
 {
   "autoStills": true,
   "reels": [
-    { "url": "https://www.instagram.com/reel/DaCGy1eCqQt/", "image": "images/reels/reel-1.jpg", "views": 11200000, "caption": "Do you agree? The goal was never to split everything 50/50…", "date": "June 25, 2026", "stats": [["844,263", "Likes"], ["4,460,409", "Viewers"]] },
-    { "url": "https://www.instagram.com/reel/DavXXFziSJ7/", "image": "images/reels/reel-2.jpg", "views": 11100000, "caption": "LMAO who can relate? 😅👀", "date": "July 13, 2026", "stats": [["196,220", "Likes"], ["796", "Comments"]] },
-    { "url": "https://www.instagram.com/reel/DalyUDCPeYW/", "image": "images/reels/reel-3.jpg", "views": 6140420, "caption": "Who can relate? 🙈", "date": "July 9, 2026", "stats": [["532,018", "Likes"], ["3,957,747", "Viewers"]] },
-    { "url": "https://www.instagram.com/reel/DZ8u3NqpJ_-/", "image": "images/reels/reel-4.jpg", "views": 5761905, "caption": "crazy what happens when two people actually want to make it work 🤝", "date": "June 23, 2026", "stats": [["392,097", "Likes"], ["2,007,894", "Viewers"]] },
-    { "url": "https://www.instagram.com/reel/DbvtE63iOWy/", "image": "images/reels/reel-5.jpg", "views": 5338480, "caption": "Tag your person ❤️", "date": "August 7, 2026", "stats": [["238,797", "Likes"], ["3,099,257", "Viewers"]] },
-    { "url": "https://www.instagram.com/reel/Dc4PoxkyzwW/", "image": "images/reels/reel-6.jpg", "views": 5172717, "caption": "I love the version of us nobody else sees. ❤️", "date": "September 4, 2026", "stats": [["398,328", "Likes"], ["3,345,985", "Viewers"]] },
-    { "url": "https://www.instagram.com/reel/DdjwKB8qx2g/", "image": "images/reels/reel-7.jpg", "views": 4380147, "caption": "Tag your person ❤️", "date": "September 21, 2026", "stats": [["321,336", "Likes"], ["2,886,035", "Viewers"]] },
-    { "url": "https://www.instagram.com/reel/DaRUa7GiLim/", "image": "images/reels/reel-8.jpg", "views": 3951538, "caption": "I'm exactly where I want to be 😌", "date": "July 1, 2026", "stats": [["342,616", "Likes"], ["2,749,193", "Viewers"]] },
-    { "url": "https://www.instagram.com/reel/DZY0SRICOv4/", "image": "images/reels/reel-9.jpg", "views": 3256342, "caption": "Can anyone else relate? 😝", "date": "June 9, 2026", "stats": [["208,957", "Likes"]] },
-    { "url": "https://www.instagram.com/reel/DdCC2ffiKtV/", "image": "images/reels/reel-10.jpg", "views": 3252995, "caption": "I can't wait for this 😌❤️", "date": "September 8, 2026", "stats": [["201,273", "Likes"], ["1,874,133", "Viewers"]] },
-    { "url": "https://www.instagram.com/reel/DbY4n0Ay9Gw/", "image": "images/reels/reel-11.jpg", "views": 2658427, "caption": "Share this w/ your person ❤️", "date": "July 29, 2026", "stats": [["146,951", "Likes"], ["1,707,779", "Viewers"]] },
-    { "url": "https://www.instagram.com/reel/DaHeGnOiKee/", "image": "images/reels/reel-12.jpg", "views": 2619787, "caption": "Do you agree? The strongest relationships aren't built on the easy days…", "date": "June 27, 2026", "stats": [["179,346", "Likes"], ["1,149,139", "Viewers"]] }
+    {
+      "url": "https://www.instagram.com/reel/DaCGy1eCqQt/",
+      "image": "images/reels/reel-1.jpg",
+      "views": 11200000,
+      "caption": "Do you agree? The goal was never to split everything 50/50…",
+      "date": "June 25, 2026",
+      "stats": [
+        [
+          "844,263",
+          "Likes"
+        ],
+        [
+          "4,460,409",
+          "Viewers"
+        ]
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/reel/DavXXFziSJ7/",
+      "image": "images/reels/reel-2.jpg",
+      "views": 11100000,
+      "caption": "LMAO who can relate? 😅👀",
+      "date": "July 13, 2026",
+      "stats": [
+        [
+          "196,220",
+          "Likes"
+        ],
+        [
+          "796",
+          "Comments"
+        ]
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/reel/DalyUDCPeYW/",
+      "image": "images/reels/reel-3.jpg",
+      "views": 6140420,
+      "caption": "Who can relate? 🙈",
+      "date": "July 9, 2026",
+      "stats": [
+        [
+          "532,018",
+          "Likes"
+        ],
+        [
+          "3,957,747",
+          "Viewers"
+        ]
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/reel/DZ8u3NqpJ_-/",
+      "image": "images/reels/reel-4.jpg",
+      "views": 5761905,
+      "caption": "crazy what happens when two people actually want to make it work 🤝",
+      "date": "June 23, 2026",
+      "stats": [
+        [
+          "392,097",
+          "Likes"
+        ],
+        [
+          "2,007,894",
+          "Viewers"
+        ]
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/reel/DbvtE63iOWy/",
+      "image": "images/reels/reel-5.jpg",
+      "views": 5338480,
+      "caption": "Tag your person ❤️",
+      "date": "August 7, 2026",
+      "stats": [
+        [
+          "238,797",
+          "Likes"
+        ],
+        [
+          "3,099,257",
+          "Viewers"
+        ]
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dc4PoxkyzwW/",
+      "image": "images/reels/reel-6.jpg",
+      "views": 5172717,
+      "caption": "I love the version of us nobody else sees. ❤️",
+      "date": "September 4, 2026",
+      "stats": [
+        [
+          "398,328",
+          "Likes"
+        ],
+        [
+          "3,345,985",
+          "Viewers"
+        ]
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/reel/DdjwKB8qx2g/",
+      "image": "images/reels/reel-7.jpg",
+      "views": 4380147,
+      "caption": "Tag your person ❤️",
+      "date": "September 21, 2026",
+      "stats": [
+        [
+          "321,336",
+          "Likes"
+        ],
+        [
+          "2,886,035",
+          "Viewers"
+        ]
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/reel/DaRUa7GiLim/",
+      "image": "images/reels/reel-8.jpg",
+      "views": 3951538,
+      "caption": "I'm exactly where I want to be 😌",
+      "date": "July 1, 2026",
+      "stats": [
+        [
+          "342,616",
+          "Likes"
+        ],
+        [
+          "2,749,193",
+          "Viewers"
+        ]
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/reel/DZY0SRICOv4/",
+      "image": "images/reels/reel-9.jpg",
+      "views": 3256342,
+      "caption": "Can anyone else relate? 😝",
+      "date": "June 9, 2026",
+      "stats": [
+        [
+          "208,957",
+          "Likes"
+        ]
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/reel/DdCC2ffiKtV/",
+      "image": "images/reels/reel-10.jpg",
+      "views": 3252995,
+      "caption": "I can't wait for this 😌❤️",
+      "date": "September 8, 2026",
+      "stats": [
+        [
+          "201,273",
+          "Likes"
+        ],
+        [
+          "1,874,133",
+          "Viewers"
+        ]
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/reel/DbY4n0Ay9Gw/",
+      "image": "images/reels/reel-11.jpg",
+      "views": 2658427,
+      "caption": "Share this w/ your person ❤️",
+      "date": "July 29, 2026",
+      "stats": [
+        [
+          "146,951",
+          "Likes"
+        ],
+        [
+          "1,707,779",
+          "Viewers"
+        ]
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/reel/DaHeGnOiKee/",
+      "image": "images/reels/reel-12.jpg",
+      "views": 2619787,
+      "caption": "Do you agree? The strongest relationships aren't built on the easy days…",
+      "date": "June 27, 2026",
+      "stats": [
+        [
+          "179,346",
+          "Likes"
+        ],
+        [
+          "1,149,139",
+          "Viewers"
+        ]
+      ]
+    }
   ],
   "stills": [
-    { "url": "https://www.instagram.com/khalilandcasie/", "image": "images/stills/progression.jpg", "views": 27200000, "text": "“Who's claiming this energy?” — the breakout three-panel progression · 315,864 likes · 136,115 shares · 2,665 new followers" },
-    { "url": "https://www.instagram.com/khalilandcasie/", "image": "images/stills/marrying.jpg", "views": 465000, "text": "“Marrying a Man vs. Marrying a Boy” carousel — 542 shares" },
-    { "url": "https://www.instagram.com/khalilandcasie/", "image": "images/stills/whichgirl.jpg", "views": 196000, "text": "“Which One Is Your Girl?” — the pick-your-person format" },
-    { "url": "https://www.instagram.com/khalilandcasie/", "image": "images/stills/coffee.jpg", "label": "Follower favorite", "text": "The coffee post — two-thirds of its viewers were followers" },
-    { "url": "https://www.instagram.com/khalilandcasie/", "image": "images/stills/loyal.jpg", "label": "Quote single", "text": "“I wanted loyal” — the standalone-quote format our page is known for" }
-  ]
+    {
+      "url": "https://www.instagram.com/p/DfcY9MtCRC4/",
+      "image": "images/auto/still-1.jpg",
+      "views": 46469995,
+      "text": "“Who’s claiming this energy? 😌”",
+      "stats": [
+        [
+          "636,007",
+          "Likes"
+        ],
+        [
+          "278,773",
+          "Shares"
+        ]
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/Df5nUH7x6s1/",
+      "image": "images/auto/still-2.jpg",
+      "views": 15289447,
+      "text": "“Share to yourself to manifest ❤️💍”",
+      "stats": [
+        [
+          "297,456",
+          "Likes"
+        ],
+        [
+          "281,385",
+          "Shares"
+        ]
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DgFuyIap3-4/",
+      "image": "images/auto/still-3.jpg",
+      "views": 11257498,
+      "text": "“Who is claiming this energy?❤️”",
+      "stats": [
+        [
+          "273,822",
+          "Likes"
+        ],
+        [
+          "261,179",
+          "Shares"
+        ]
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DfkJ7wOCZWt/",
+      "image": "images/auto/still-4.jpg",
+      "views": 7249227,
+      "text": "“Tag your person ❤️”",
+      "stats": [
+        [
+          "48,280",
+          "Likes"
+        ],
+        [
+          "40,430",
+          "Shares"
+        ]
+      ]
+    },
+    {
+      "url": "https://www.instagram.com/p/DfdgOCvC66f/",
+      "image": "images/auto/still-5.jpg",
+      "views": 6644373,
+      "text": "“Who’s claiming this energy?👀✨”",
+      "stats": [
+        [
+          "174,799",
+          "Likes"
+        ],
+        [
+          "203,150",
+          "Shares"
+        ]
+      ]
+    }
+  ],
+  "stillsUpdatedAt": "2026-12-01T22:53:47.229Z"
 }
