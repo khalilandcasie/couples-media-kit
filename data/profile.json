@@ -27,11 +27,17 @@
   ],
 
   "platformNotes": {
-    "facebook": "Khalil's Facebook creator profile. Facebook doesn't share profile stats with outside sites, so these numbers are updated by hand from Facebook Insights.",
+    "facebook": "Khalil's Facebook creator profile. Facebook doesn't share profile stats with outside sites, so these numbers are updated by hand from Facebook Insights (28 days to Nov 30, 2026). Engagement rate = 850,970 reactions, comments and shares ÷ views.",
     "tiktok": "TikTok doesn't report impressions or reach. Views are the closest measure."
   },
   "manualStats": {
-    "facebook": { "followers": 34000 }
+    "facebook": {
+      "followers": 34834,
+      "periodDays": 28,
+      "views30d": 21963103,
+      "newFollowers30d": 20857,
+      "engagementRate": 0.0387
+    }
   },
 
   "engagementNote": "How we measure engagement rate: likes + comments + shares, divided by views, across our 20 most recent posts. Facebook divides by followers instead. Instagram now reports impressions as views.",
@@ -81,5 +87,5 @@
     "text": "One email gets you our rates and the formats we'd recommend for your product. We reply fast — posting daily means we're always around."
   },
 
-  "footer": "Khalil & Casie · @khalilandcasie · Also find us at @realkhalilu"
+  "footer": "Khalil & Casie · <a href=\"https://www.instagram.com/khalilandcasie\" target=\"_blank\" rel=\"noopener\">@khalilandcasie</a> · Find Khalil at <a href=\"https://www.instagram.com/realkhalilu\" target=\"_blank\" rel=\"noopener\">@realkhalilu</a> and Casie at <a href=\"https://www.instagram.com/casieedaviss\" target=\"_blank\" rel=\"noopener\">@casieedaviss</a>"
 }
