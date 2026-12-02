@@ -135,7 +135,9 @@ function renderPosts(posts) {
 function renderPlatforms(p, s) {
   const grid = $("#platform-grid");
   p.socials.forEach((soc) => {
-    const d = (s.platforms || {})[soc.platform] || {};
+    // Hand-entered numbers (profile.json "manualStats") fill in where the daily job can't reach
+    const manual = (p.manualStats || {})[soc.platform];
+    const d = { ...((s.platforms || {})[soc.platform] || {}), ...(manual || {}) };
     const has = d.followers > 0; // a 0 means the number isn't available yet
     const card = el("a", "platform" + (has ? "" : " pending"));
     card.href = soc.url;
@@ -145,7 +147,7 @@ function renderPlatforms(p, s) {
     head.innerHTML = ICONS[soc.platform] || "";
     head.append(el("span", null, soc.label));
     card.append(head);
-    card.append(el("p", "platform-big", has ? full(d.followers) : "—"));
+    card.append(el("p", "platform-big", has ? (manual ? shortText(d.followers) : full(d.followers)) : "—"));
     card.append(el("p", "platform-sub", has ? "Followers" : "Stats connecting soon"));
 
     const rows = [
