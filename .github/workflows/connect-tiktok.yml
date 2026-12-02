@@ -1,0 +1,44 @@
+name: Connect TikTok
+
+# One-time setup. Run it from the Actions tab with the code shown on
+# your site's /connect-tiktok.html page after logging in with TikTok.
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Code from the Connect TikTok page"
+        required: true
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Swap the code for a TikTok key and save it
+        env:
+          CODE: ${{ inputs.code }}
+          CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+          SITE: https://khalilandcasie.netlify.app
+        run: |
+          [ -n "$CLIENT_KEY" ] && [ -n "$CLIENT_SECRET" ] || { echo "::error::Add the TIKTOK_CLIENT_KEY and TIKTOK_CLIENT_SECRET secrets first."; exit 1; }
+          [ -n "$GH_TOKEN" ] || { echo "::error::Add the SECRETS_PAT secret first."; exit 1; }
+
+          RESP=$(curl -s -X POST https://open.tiktokapis.com/v2/oauth/token/ \
+            -H "Content-Type: application/x-www-form-urlencoded" \
+            --data-urlencode "client_key=$CLIENT_KEY" \
+            --data-urlencode "client_secret=$CLIENT_SECRET" \
+            --data-urlencode "code=$CODE" \
+            --data-urlencode "grant_type=authorization_code" \
+            --data-urlencode "redirect_uri=$SITE/connect-tiktok.html")
+
+          REFRESH=$(echo "$RESP" | jq -r '.refresh_token // empty')
+          if [ -z "$REFRESH" ]; then
+            echo "::error::TikTok said: $(echo "$RESP" | jq -c '{error, error_description}'). The code may have expired; log in again on the Connect TikTok page and rerun quickly."
+            exit 1
+          fi
+          echo "::add-mask::$REFRESH"
+          echo "Granted scopes: $(echo "$RESP" | jq -r '.scope')"
+
+          gh secret set TIKTOK_REFRESH_TOKEN --body "$REFRESH" --repo "$GITHUB_REPOSITORY"
+          echo "TikTok connected. Now run the 'Update stats' workflow."
