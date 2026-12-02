@@ -158,6 +158,8 @@ function renderPlatforms(p, s) {
       [`New followers ${days}`, d.newFollowers30d != null ? "+" + shortText(d.newFollowers30d) : null],
       ["Avg. views per post", d.avgViews != null ? shortText(d.avgViews) : null],
       ["Engagement rate", d.engagementRate != null ? pct(d.engagementRate) : null],
+      ["Total likes", d.likes != null ? shortText(d.likes) : null], // TikTok only
+      ["Videos posted", d.likes != null && d.posts != null ? full(d.posts) : null],
     ].filter(([, v]) => v);
     if (rows.length) {
       const dl = el("dl");
