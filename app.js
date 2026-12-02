@@ -150,10 +150,12 @@ function renderPlatforms(p, s) {
     card.append(el("p", "platform-big", has ? (manual ? shortText(d.followers) : full(d.followers)) : "—"));
     card.append(el("p", "platform-sub", has ? "Followers" : "Stats connecting soon"));
 
+    const days = `(${d.periodDays || 30} days)`; // Facebook Insights uses 28-day periods
     const rows = [
-      ["Views (30 days)", d.views30d != null ? shortText(d.views30d) : null],
-      ["Impressions (30 days)", d.impressions30d != null ? shortText(d.impressions30d) : null],
-      ["Reach (30 days)", d.reach30d != null ? shortText(d.reach30d) : null],
+      [`Views ${days}`, d.views30d != null ? shortText(d.views30d) : null],
+      [`Impressions ${days}`, d.impressions30d != null ? shortText(d.impressions30d) : null],
+      [`Reach ${days}`, d.reach30d != null ? shortText(d.reach30d) : null],
+      [`New followers ${days}`, d.newFollowers30d != null ? "+" + shortText(d.newFollowers30d) : null],
       ["Avg. views per post", d.avgViews != null ? shortText(d.avgViews) : null],
       ["Engagement rate", d.engagementRate != null ? pct(d.engagementRate) : null],
     ].filter(([, v]) => v);

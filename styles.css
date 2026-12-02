@@ -287,3 +287,5 @@ a.platform:hover { border-color: var(--ink); }
 .field input { flex: 1; min-width: 0; font: 15px var(--sans); padding: 13px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); }
 .code-box { font: 14px/1.5 ui-monospace, Menlo, monospace; word-break: break-all; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 12px 0; }
 .note { font-size: 14px; color: var(--muted); }
+.footer p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.footer p a:hover { color: var(--wine); }
