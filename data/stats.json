@@ -1,19 +1,26 @@
 {
-  "updatedAt": "2026-12-01T23:10:24.651Z",
+  "updatedAt": "2026-12-02T01:15:09.858Z",
   "platforms": {
     "instagram": {
-      "followers": 130298,
-      "views30d": 203223762,
+      "followers": 130385,
+      "views30d": 203531295,
       "netFollowers30d": 57962,
-      "posts": 734,
-      "reach30d": 115367106,
-      "avgViews": 268165,
-      "avgEngagements": 4433,
-      "engagementRate": 0.0165,
+      "posts": 735,
+      "reach30d": 115568950,
+      "avgViews": 267868,
+      "avgEngagements": 3934,
+      "engagementRate": 0.0147,
       "newFollowers30d": 64524,
-      "topPostViews": 46470036
+      "topPostViews": 46470346
     },
-    "tiktok": {},
+    "tiktok": {
+      "followers": 16814,
+      "likes": 5687873,
+      "posts": 228,
+      "avgViews": 28682,
+      "avgEngagements": 5596,
+      "engagementRate": 0.1951
+    },
     "facebook": {
       "followers": 0
     }
