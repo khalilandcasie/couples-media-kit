@@ -276,7 +276,9 @@ try {
   meta = null;
 }
 
-for (const [name, fn] of Object.entries({ instagram, tiktok, facebook })) {
+// Facebook is skipped: the couples audience is on Khalil's personal profile, which Meta doesn't
+// let outside sites read. Its numbers are entered by hand in data/profile.json ("manualStats").
+for (const [name, fn] of Object.entries({ instagram, tiktok })) {
   try {
     const fresh = await fn();
     if (!fresh) { console.log(`${name}: not connected, keeping previous numbers`); continue; }
