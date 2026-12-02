@@ -7,7 +7,7 @@
   "socials": [
     { "platform": "instagram", "label": "Instagram", "url": "https://www.instagram.com/khalilandcasie" },
     { "platform": "tiktok", "label": "TikTok", "url": "https://www.tiktok.com/@khalilandcasie" },
-    { "platform": "facebook", "label": "Facebook", "url": "https://www.facebook.com/share/1DxVTKLCgo/" }
+    { "platform": "facebook", "label": "Facebook", "url": "https://www.facebook.com/profile.php?id=61583457255530" }
   ],
 
   "hero": {
@@ -27,8 +27,13 @@
   ],
 
   "platformNotes": {
+    "facebook": "Khalil's Facebook creator profile. Facebook doesn't share profile stats with outside sites, so these numbers are updated by hand from Facebook Insights.",
     "tiktok": "TikTok doesn't report impressions or reach. Views are the closest measure."
   },
+  "manualStats": {
+    "facebook": { "followers": 34000 }
+  },
+
   "engagementNote": "How we measure engagement rate: likes + comments + shares, divided by views, across our 20 most recent posts. Facebook divides by followers instead. Instagram now reports impressions as views.",
 
   "reelsIntro": "Our highest-performing reels, ranked by views. These are <strong>real videos of us</strong> — tap any cover to watch it.",
