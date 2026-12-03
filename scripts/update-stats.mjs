@@ -316,3 +316,45 @@ try {
 } catch (e) {
   console.error("Top stills failed, keeping the current ones:", e.message);
 }
+
+// ---------- Views check (log only, changes nothing on the site) ----------
+// Compares Instagram's 30-day views with the app's dashboard, using full Las Vegas days.
+function vegasMidnight(daysAgo, now = new Date()) {
+  const part = (d, o) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", ...o }).format(d);
+  const [y, m, d] = part(now, { year: "numeric", month: "2-digit", day: "2-digit" }).split("-").map(Number);
+  const day = new Date(Date.UTC(y, m - 1, d - daysAgo));
+  for (const h of [7, 8]) { // UTC-7 in summer, UTC-8 in winter
+    const t = new Date(day.getTime() + h * 3600e3);
+    if (Number(part(t, { hour: "2-digit", hourCycle: "h23" })) === 0) return t.getTime() / 1000;
+  }
+}
+async function viewsCheck() {
+  const m = await metaSetup();
+  if (!m?.igId) return;
+  const ask = async (since, until, extra = "") => {
+    const r = await json(`${GRAPH}/${m.igId}/insights?metric=views&period=day&metric_type=total_value${extra}&since=${since}&until=${until}&access_token=${m.token}`);
+    return r.data?.[0]?.total_value;
+  };
+  const start = vegasMidnight(30), end = vegasMidnight(0);
+  const tries = [["full days", start, end, ""], ["full days + today", start, end + 86400 > Date.now() / 1000 ? Math.floor(Date.now() / 1000) : end, ""],
+    ["by post type", start, end, "&breakdown=media_product_type"], ["by follower type", start, end, "&breakdown=follow_type"]];
+  for (const [name, a, b, extra] of tries) {
+    try {
+      const v = await ask(a, b, extra);
+      const parts = (v?.breakdowns?.[0]?.results || []).map((x) => `${x.dimension_values.join("/")}=${fmtNum(x.value)}`).join(", ");
+      console.log(`views check, ${name}:`, v?.value == null ? "n/a" : fmtNum(v.value), parts);
+    } catch (e) { console.log(`views check, ${name}: failed`, e.message); }
+  }
+  let total = 0;
+  const days = [];
+  for (let i = 30; i >= 1; i--) {
+    try {
+      const v = (await ask(vegasMidnight(i), vegasMidnight(i - 1)))?.value ?? 0;
+      total += v;
+      days.push(`${new Date(vegasMidnight(i) * 1000).toISOString().slice(5, 10)}=${fmtNum(v)}`);
+    } catch (e) { days.push(`day -${i} failed`); }
+  }
+  console.log("views check, each day added up:", fmtNum(total));
+  console.log("views check, days:", days.join("  "));
+}
+try { await viewsCheck(); } catch (e) { console.log("views check failed:", e.message); }
