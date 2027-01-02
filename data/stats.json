@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T21:04:53.664Z",
+  "updatedAt": "2027-01-02T19:11:10.032Z",
   "platforms": {
     "instagram": {
       "followers": 131256,
@@ -14,11 +14,11 @@
       "topPostViews": 46472608
     },
     "tiktok": {
-      "followers": 16664,
-      "likes": 5706922,
-      "posts": 231,
-      "avgViews": 29110,
-      "avgEngagements": 5805,
+      "followers": 16660,
+      "likes": 5707213,
+      "posts": 232,
+      "avgViews": 0,
+      "avgEngagements": 4,
       "engagementRate": 0.1994
     },
     "facebook": {
